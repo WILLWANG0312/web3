@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth;scroll-padding-top:70px;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will WANG &mdash; Marketing &amp; Branding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"DM Sans",sans-serif;background:#fff;color:#111}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1100px;margin:0 auto;padding:0 24px}
+nav .logo{font-weight:700;font-size:1.1rem;color:#111;display:flex;align-items:center;gap:4px}
+nav .logo .splat{color:#facc15;background:#111;padding:0 4px;border-radius:2px}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{text-decoration:none;color:#444;font-size:.85rem;font-weight:600}
+nav a:hover{color:#111}
+.hero{min-height:85vh;display:flex;align-items:center;justify-content:center;background:#facc15;padding:40px;padding-top:90px;position:relative;overflow:hidden}
+.hero::after{content:"MARKETING";position:absolute;font-size:20vw;font-weight:900;color:rgba(0,0,0,.04);top:50%;left:50%;transform:translate(-50%,-50%);letter-spacing:-.05em;pointer-events:none;white-space:nowrap}
+.hero-content{text-align:center;position:relative;z-index:1;max-width:850px}
+.hero-content h1{font-size:6rem;font-weight:900;letter-spacing:-.04em;line-height:.9;margin-bottom:28px}
+.splat{display:inline-block;background:#111;color:#facc15;padding:0 16px}
+.tagline{max-width:760px;margin:0 auto;text-align:justify}
+.tagline p{margin-bottom:10px;font-size:.95rem;line-height:1.6;color:#444}
+.tagline p:last-child{margin-bottom:0}
+.tagline .bold{font-weight:700;color:#111}
+.tagline .highlight{font-weight:700;color:#111}
+.skills-bar{padding:28px 24px;background:#111}
+.skills-inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.skill-item{font-size:.82rem;font-weight:600;color:#facc15;padding:5px 14px;border:1px solid rgba(250,204,21,.25);border-radius:100px;white-space:nowrap}
+.skill-item:hover{background:rgba(250,204,21,.1);border-color:#facc15}
+.experience{padding:80px 0;background:#fff}
+.experience .inner{max-width:1100px;margin:0 auto;padding:0 24px}
+.section-label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#111;margin-bottom:8px}
+.section-title{font-size:2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:40px}
+.exp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.exp-card{background:#facc15;border:none;border-radius:12px;padding:24px 16px;text-align:center;cursor:pointer}
+.exp-card:hover{background:#111;transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.exp-card .logo-wrap{height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.exp-card .logo-wrap img{max-width:85%;max-height:44px;object-fit:contain;display:block;margin:0 auto}
+.exp-card .period{font-size:.78rem;color:#111;font-weight:700}
+.exp-card:hover .period{color:#fff}
+.exp-card .dw-text{font-size:1rem;font-weight:800;color:#111}
+.exp-card:hover .dw-text{color:#fff}
+.exp-card[data-company="uber"]:hover img{filter:brightness(0) invert(1)}
+.exp-details{margin-top:20px}
+.exp-detail{display:none;background:#fff;border:1px solid #eee;border-radius:12px;padding:28px 32px}
+.exp-detail.show{display:block}
+.exp-detail h3{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.exp-detail .role{font-size:.9rem;color:#555;margin-bottom:14px}
+.exp-detail .role strong{color:#111}
+.exp-detail .desc{font-size:.88rem;color:#444;line-height:1.6;margin-bottom:10px}
+.exp-detail .achievements{list-style:none;padding:0}
+.exp-detail .achievements li{font-size:.85rem;color:#555;padding:4px 0;padding-left:16px;position:relative;line-height:1.5}
+.exp-detail .achievements li::before{content:"\203A";position:absolute;left:4px;color:#facc15;font-weight:700;font-size:1.1rem}
+.exp-detail .achievements li strong{color:#111}
+.carousel-section{padding:80px 0;background:#facc15}
+.carousel-section .inner{max-width:1100px;margin:0 auto;padding:0 24px}
+.carousel-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+.carousel-header h2{font-size:2rem;font-weight:700;letter-spacing:-.02em;margin:0}
+.carousel-arrows{display:flex;gap:10px}
+.carousel-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:#555}
+.carousel-arrows button:hover{background:#111;color:#facc15;border-color:#111}
+.carousel-track-wrap{overflow:hidden;position:relative}
+.carousel-track{display:flex;gap:20px;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.carousel-card{min-width:280px;flex:0 0 280px;background:#fff;border-radius:12px;border:none;overflow:hidden;cursor:pointer}
+.carousel-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.1);transform:translateY(-3px)}
+.carousel-card .card-img{width:100%;height:200px;object-fit:cover;display:block}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.carousel-dots .dot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.15);border:none;cursor:pointer;padding:0}
+.carousel-dots .dot.active{background:#fff;width:24px;border-radius:4px}
+.about-mosaic .mosaic-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);width:100%;height:100%;gap:3px}
+.about-mosaic .mosaic-grid div{overflow:hidden}
+.about-mosaic .mosaic-grid div img{width:100%;height:100%;object-fit:cover;display:block}
+.about-mosaic .mosaic-grid .mw{grid-column:span 2}
+.about-mosaic .mosaic-grid .mh{grid-row:span 2}
+.about-mosaic .mosaic-overlay{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.35);padding:40px}
+.about-mosaic .mosaic-overlay .section-label{color:#facc15}
+.about-mosaic .mosaic-overlay .section-title{color:#fff}
+.about-mosaic .mosaic-overlay p{color:rgba(255,255,255,.9);max-width:650px;text-align:center;line-height:1.9;font-size:.95rem}
+.section-block{padding:100px 0;background:#fff}
+.section-alt{background:#f8f8f6}
+.narrow-container{max-width:760px;margin:0 auto;padding:0 24px}
+.body-text{color:#555;line-height:1.8;font-size:1rem;margin-bottom:16px}
+.contact-links{display:flex;justify-content:center;gap:12px}
+.btn-primary,.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none}
+.btn-primary{background:#111;color:#facc15}
+.btn-primary:hover{background:#333}
+.btn-outline{border:1px solid #ddd;color:#555}
+.btn-outline:hover{border-color:#111;color:#111}
+</style>
+</head>
+<body>
+<nav><div class="container"><div class="logo">Will<span class="splat">WANG</span></div><ul><li><a href="#experience">Experience</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<section class="hero"><div class="hero-content"><h1>Will <span class="splat">WANG</span></h1><div class="tagline"><p><strong>Native-equivalent bilingual Marketing Leader</strong> with 10 years of expertise driving commercial growth for global icons including <strong class="bold">AirAsia</strong>, <strong class="bold">Red Bull</strong>, <strong class="bold">JCDecaux</strong>, and <strong class="bold">Uber</strong>.</p><p>A specialist in Integrated Marketing (IMC), orchestrating high-stakes brand management, precision advertising, and cross-functional collaborations across China and global markets.</p><p>Proven track record transforming complex regional insights into scalable results &#8212; <strong class="highlight">200M+</strong> campaign views and exceeding <strong class="highlight">GMV targets by 34%</strong>.</p></div></div></section>
+<div class="skills-bar"><div class="skills-inner"><span class="skill-item">Integrated Marketing</span><span class="skill-item">Marketing Strategy</span><span class="skill-item">OOH Advertising</span><span class="skill-item">Digital Marketing</span><span class="skill-item">Content Generation</span><span class="skill-item">Branding Campaign</span><span class="skill-item">Public Relations</span></div></div>
+<section class="experience" id="experience"><div class="inner"><p class="section-label">Experience</p><h2 class="section-title">Where I've Worked</h2><div class="exp-details-container"><div class="exp-grid"><div class="exp-card" data-company="airasia"><div class="logo-wrap"><img src="logos/airasia.png" alt="airasia"></div><div class="period">09/2024 – 08/2025</div></div><div class="exp-card" data-company="redbull"><div class="logo-wrap"><img src="logos/redbull.png" alt="redbull"></div><div class="period">08/2021 – 11/2023</div></div><div class="exp-card" data-company="dynamicwave"><div class="logo-wrap"><span class="dw-text">DynamicWave</span></div><div class="period">08/2020 – 05/2021</div></div><div class="exp-card" data-company="jcdecaux"><div class="logo-wrap"><img src="logos/jcdecaux.png" alt="jcdecaux"></div><div class="period">05/2017 – 06/2019</div></div><div class="exp-card" data-company="uber"><div class="logo-wrap"><img src="logos/uber.png" alt="uber"></div><div class="period">11/2015 – 04/2017</div></div></div><div class="exp-details"><div class="exp-detail" id="detail-airasia">
+  <h3>AirAsia</h3>
+  <p class="role"><strong>Marketing Manager — China Market</strong></p>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Strategic Scope &amp; Leadership:</p>
+  <ul class="achievements">
+    <li><strong>Omni-channel Strategy &amp; Budget Management:</strong> Orchestrated full-funnel marketing strategies...</li>
+    <li><strong>Regional Business Growth:</strong> Directed marketing and sales performance for 16 key cities and 37 strategic routes...</li>
+    <li><strong>Integrated Brand Stewardship:</strong> Led USP brand video production and national amplification...</li>
+    <li><strong>End-to-End GTM Management:</strong> Spearheaded Go-to-Market strategies for new routes...</li>
+  </ul>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Key Achievements:</p>
+  <ul class="achievements">
+    <li><strong>2025 Flagship Campaign Excellence:</strong> Orchestrated the 2025 brand initiative featuring 3 celebrity ambassadors; achieved 200M+ online views.</li>
+    <li><strong>High-Performance Digital Growth:</strong> Successfully delivered 7 Tier-1 tactical campaigns, achieving an average of 124% of sales targets...</li>
+    <li><strong>Market Influence &amp; Synergy:</strong> Secured 5 strategic event sponsorships with Tourism Authorities...</li>
+    <li><strong>Large-Scale Consumer Engagement:</strong> Executed national music tour activations reaching 5M+ consumers...</li>
+  </ul>
+</div><div class="exp-detail" id="detail-redbull">
+  <h3>Red Bull</h3>
+  <p class="role"><strong>Field Marketing Manager — West &amp; South China</strong></p>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Strategic Scope &amp; Leadership:</p>
+  <ul class="achievements">
+    <li><strong>Regional Strategy &amp; Market Activation:</strong> Orchestrated regional marketing initiatives across West and South China...</li>
+    <li><strong>Gen Z Engagement Strategy:</strong> Led the Red Bull Student Marketeer project...</li>
+  </ul>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Key Achievements:</p>
+  <ul class="achievements">
+    <li><strong>Commercial Impact &amp; POS Penetration:</strong> Secured 800+ high-value POS locations with a 67% listing rate.</li>
+    <li><strong>Scalable Event Success:</strong> Executed 20+ brand activations in partnership with 40+ global/local brands...</li>
+  </ul>
+</div><div class="exp-detail" id="detail-dynamicwave">
+  <h3>DynamicWave</h3>
+  <p class="role"><strong>Entrepreneur — Venture Builder</strong></p>
+</div><div class="exp-detail" id="detail-jcdecaux">
+  <h3>JCDecaux</h3>
+  <p class="role"><strong>Marketing Assistant Manager</strong></p>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Strategic Scope &amp; Leadership:</p>
+  <ul class="achievements">
+    <li><strong>National &amp; Regional Marketing Planning:</strong> Orchestrated marketing execution for the Chongqing BU...</li>
+    <li><strong>B2B Strategic Marketing:</strong> Directed high-level B2B initiatives...</li>
+  </ul>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Key Achievements:</p>
+  <ul class="achievements">
+    <li><strong>Elite Client Management:</strong> Served over 70+ premium clients, including LVMH, Kering, and BBA.</li>
+    <li><strong>High-Conversion B2B Campaigns:</strong> Executed 10+ B2B activation events and secured 300+ PR releases...</li>
+  </ul>
+</div><div class="exp-detail" id="detail-uber">
+  <h3>Uber</h3>
+  <p class="role"><strong>Marketing Operations Assistant</strong></p>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Strategic Scope &amp; Leadership:</p>
+  <ul class="achievements">
+    <li><strong>City-Level Brand Growth:</strong> Orchestrated localized branding campaigns to drive awareness and accelerate user acquisition.</li>
+  </ul>
+  <p class="desc" style="font-weight:600;color:#333;margin-bottom:10px;">Key Achievements:</p>
+  <ul class="achievements">
+    <li><strong>Scalable Campaign Execution:</strong> Executed 10+ major brand campaigns, generating over 20M impressions and 40,000+ new users.</li>
+    <li><strong>Strategic Stakeholder Management:</strong> Liaised with 60+ corporate partners and 20 creative agencies.</li>
+  </ul>
+</div></div></div></div></section>
+<section class="carousel-section"><div class="inner"><div class="carousel-header"><div><p class="section-label">Case Studies</p><h2>Featured Work</h2></div><div class="carousel-arrows"><button class="carousel-prev" onclick="scrollCarousel(-1)">←</button><button class="carousel-next" onclick="scrollCarousel(1)">→</button></div></div><div class="carousel-track-wrap"><div class="carousel-track" id="carouselTrack"><div class="carousel-card"><img class="card-img" src="showcase/1cc1cb994314f1c168a771908ef0b7.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/1fc490a7e7833ba8ea27e1558ed4ef.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/32cf088523ae55f4edd9427a93a032.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/4bad1cc8d4bf1fce85763494f36905.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/582d65fb5a018f8325fee18074e16c.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/829a412d31acdb85a17b8b322b4330.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8438.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8439.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8440.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8453.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8454.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8455.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8458.jpg" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/IMG_8459.jpg" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/bcf2d3ceb6696a43b9486feb20fba3.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/d935120791fb25a53bf5f85f93760983.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/e13505f5bc59af3bf7e2824fc9c5d4.JPG" alt=""></div><div class="carousel-card"><img class="card-img" src="showcase/ee92be416926a2bf2d69e38c910cdc.JPG" alt=""></div></div></div><div class="carousel-dots" id="carouselDots"></div></div></section>
+<section id="about" style="padding:0;">
+  <img src="about-banner.jpg" alt="" style="width:100%;height:auto;display:block;">
+</section>
+<section id="contact" class="section-block section-alt" style="text-align:center;"><div class="narrow-container"><p class="section-label">Let's Connect</p><h2 class="section-title" style="margin-bottom:16px;">Get In Touch</h2><div class="contact-links"><a href="mailto:will.wang0312@outlook.com" class="btn-primary">Send Email</a><a href="http://linkedin.com/in/will-wang-98253a10a" class="btn-primary" target="_blank" style="background:#facc15;color:#111;">LinkedIn</a></div></div></section>
+<script>(function(){var t=document.getElementById("carouselTrack");if(!t)return;var c=t.querySelectorAll(".carousel-card");var n=c.length;var d=document.getElementById("carouselDots");if(d){for(var i=0;i<n;i++){var b=document.createElement("button");b.className="dot"+(i===0?" active":"");b.onclick=(function(j){return function(){go(j);};})(i);d.appendChild(b);}}var x=0,ti=null;function u(){var w=c[0].offsetWidth+20;t.style.transform="translateX(-"+(x*w)+"px)";document.querySelectorAll(".dot").forEach(function(b,i){b.className="dot"+(i===x?" active":"");});}function nx(){x=(x+1)%n;u();}function st(){if(ti){clearInterval(ti);ti=null;}}function go(i){st();x=i;u();stt();}function stt(){st();ti=setInterval(nx,5000);}window.scrollCarousel=function(d){st();x=(x+d+n)%n;u();stt();};window.goToCarousel=go;stt();})();(function(){var d=document.querySelectorAll(".exp-detail");var c=document.querySelectorAll(".exp-card");var ct=document.querySelector(".exp-details-container");c.forEach(function(e){e.addEventListener("mouseenter",function(){d.forEach(function(x){x.classList.remove("show");});var t=document.getElementById("detail-"+e.dataset.company);if(t)t.classList.add("show");});e.addEventListener("mouseleave",function(){setTimeout(function(){if(!ct||!ct.matches(":hover")){d.forEach(function(x){x.classList.remove("show");});}},200);});});})();</script>
+<footer style="background:#111;padding:28px 24px;text-align:center;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <p style="color:#666;font-size:.8rem;margin:0;font-family:'DM Sans',sans-serif;">&copy; 2026 Will WANG. Built for Better Days Ahead.</p>
+  </div>
+</footer>
+</body>
+</html>
